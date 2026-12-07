@@ -1,5 +1,5 @@
 // @S:config — paste your Firebase web-app config here (Console > Project settings > Your apps)
-const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: "AIzaSyDbPhBqvEnKHfDEtgMnhbCf7aXYHxyi2-8",
   authDomain: "flet-c0396.firebaseapp.com",
   databaseURL: "https://flet-c0396-default-rtdb.europe-west1.firebasedatabase.app",
