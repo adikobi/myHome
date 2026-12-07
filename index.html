@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<title>הבית הבא שלי – השוואת דירות</title>
+<meta name="description" content="מעקב, השוואה ודירוג דירות לקנייה, עם תגיות אימוג'י ומחיר למ״ר מחושב.">
+<meta name="theme-color" content="#0f5c4d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏠</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">דלג לתוכן</a>
+<header class="top"><div class="wrap bar">
+  <h1 class="brand">🏠 הבית הבא שלי</h1>
+  <div id="userbox" hidden><span id="uname"></span><button class="btn ghost" id="logout">יציאה</button></div>
+</div></header>
+
+<main id="main">
+<!-- @S:auth -->
+<section id="auth" class="wrap auth" hidden>
+  <div class="auth-card">
+    <h2>כל הדירות במקום אחד</h2>
+    <p class="muted">משווים, מדרגים ומחליטים. כל משתמש מקבל מרחב פרטי ומסונכרן.</p>
+    <button class="btn google" id="gbtn" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>המשך עם Google</button>
+    <div class="or"><span>או עם אימייל</span></div>
+    <form id="authform" novalidate>
+      <label>אימייל<input id="email" type="email" autocomplete="email" required dir="ltr"></label>
+      <label>סיסמה<input id="pass" type="password" autocomplete="current-password" minlength="6" required dir="ltr"></label>
+      <p class="err" id="autherr" role="alert"></p>
+      <button class="btn primary" id="authsubmit">כניסה</button>
+      <button class="link" type="button" id="authtoggle">אין לי חשבון, הרשמה</button>
+    </form>
+  </div>
+</section>
+
+<!-- @S:dashboard -->
+<section id="dash" class="wrap" hidden>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="חיפוש כתובת, שכונה או הערה" aria-label="חיפוש">
+    <select id="sort" aria-label="מיון">
+      <option value="rating">דירוג גבוה</option><option value="ppsqm">מחיר למ״ר נמוך</option>
+      <option value="price">מחיר נמוך</option><option value="size">גודל גדול</option><option value="new">הוספו לאחרונה</option>
+    </select>
+    <select id="statusf" aria-label="סטטוס"><option value="">כל הסטטוסים</option></select>
+    <div class="seg" role="group" aria-label="תצוגה"><button id="vcards" aria-pressed="true">כרטיסים</button><button id="vtable" aria-pressed="false">טבלה</button></div>
+    <button class="btn ghost" id="tagmgr">🏷️ ניהול תגיות</button>
+  </div>
+  <div id="tagfilter" class="chips" aria-label="סינון לפי תגיות"></div>
+  <p id="stats" class="muted stats"></p>
+  <div id="list"></div>
+  <button class="fab" id="add" aria-label="הוספת דירה">＋ דירה חדשה</button>
+</section>
+</main>
+
+<!-- @S:dialog-apartment -->
+<dialog id="dlg"><form id="aform" method="dialog" novalidate>
+  <header><h2 id="dtitle">דירה חדשה</h2><button type="button" class="x" data-close aria-label="סגירה">✕</button></header>
+  <div class="grid2">
+    <label class="full">כתובת / שם<input name="title" required placeholder="לדוגמה: הרצל 12"></label>
+    <label>שכונה<input name="hood"></label>
+    <label>סטטוס<select name="status"></select></label>
+    <label class="full">קישור למודעה<input name="link" type="url" dir="ltr" placeholder="https://"></label>
+    <label class="full">קישור לתמונה<input name="image" type="url" dir="ltr" placeholder="https://"></label>
+    <label>מחיר (₪)<input name="price" type="number" min="0" inputmode="numeric"></label>
+    <label>גודל (מ״ר)<input name="size" type="number" min="0" inputmode="decimal"></label>
+    <label>חדרים<input name="rooms" type="number" min="0" step="0.5" inputmode="decimal"></label>
+    <label>קומה<input name="floor" type="number" inputmode="numeric"></label>
+  </div>
+  <p class="ppsqm-live" id="live"></p>
+  <fieldset><legend>דירוג</legend><div id="stars" class="stars"></div></fieldset>
+  <fieldset><legend>תגיות</legend><div id="formtags" class="chips"></div></fieldset>
+  <label>הערות<textarea name="notes" rows="3"></textarea></label>
+  <footer><button type="button" class="btn danger" id="del">מחיקה</button><span class="sp"></span><button type="button" class="btn ghost" data-close>ביטול</button><button class="btn primary" id="save">שמירה</button></footer>
+</form></dialog>
+
+<!-- @S:dialog-tags -->
+<dialog id="tdlg"><div class="tform">
+  <header><h2>ניהול תגיות</h2><button type="button" class="x" data-close aria-label="סגירה">✕</button></header>
+  <div id="tagrows"></div>
+  <button class="btn ghost" id="tagadd">＋ תגית חדשה</button>
+  <footer><span class="sp"></span><button class="btn primary" data-close>סיום</button></footer>
+</div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body></html>
