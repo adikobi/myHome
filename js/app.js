@@ -36,17 +36,17 @@ onAuthStateChanged(auth,u=>{S.user=u;S.unsub.forEach(f=>f());S.unsub=[];
   $("#auth").hidden=!!u;$("#dash").hidden=!u;$("#userbox").hidden=!u;
   if(u){$("#uname").textContent=u.displayName||u.email;subscribe()}else{S.apts=[]}});
 
-// @S:data  (Firestore: users/{uid}/apartments/{id}, users/{uid}/meta/tags {list})
-const aCol=()=>collection(db,"users",S.user.uid,"apartments");
-const tDoc=()=>doc(db,"users",S.user.uid,"meta","tags");
+// @S:data  (Firestore: apt_finder_users/{uid}/apartments/{id}, apt_finder_users/{uid}/meta/tags {list})
+const aCol=()=>collection(db,"apt_finder_users",S.user.uid,"apartments");
+const tDoc=()=>doc(db,"apt_finder_users",S.user.uid,"meta","tags");
 function subscribe(){
   S.unsub.push(onSnapshot(aCol(),s=>{S.apts=s.docs.map(d=>({...d.data(),id:d.id}));render()},()=>toast("שגיאת סנכרון")));
   S.unsub.push(onSnapshot(tDoc(),s=>{if(s.exists())S.tags=s.data().list;else{S.tags=DEFAULT_TAGS;saveTags()}render()}));
 }
 const saveTags=()=>{render();if(S.user)setDoc(tDoc(),{list:S.tags}).catch(()=>toast("שמירת התגיות נכשלה"))};
 function saveApt(a){const i=S.apts.findIndex(x=>x.id===a.id);i<0?S.apts.push(a):S.apts[i]=a;render();
-  setDoc(doc(db,"users",S.user.uid,"apartments",a.id),a).catch(()=>toast("השמירה נכשלה"))}
-function delApt(id){S.apts=S.apts.filter(a=>a.id!==id);render();deleteDoc(doc(db,"users",S.user.uid,"apartments",id)).catch(()=>toast("המחיקה נכשלה"))}
+  setDoc(doc(db,"apt_finder_users",S.user.uid,"apartments",a.id),a).catch(()=>toast("השמירה נכשלה"))}
+function delApt(id){S.apts=S.apts.filter(a=>a.id!==id);render();deleteDoc(doc(db,"apt_finder_users",S.user.uid,"apartments",id)).catch(()=>toast("המחיקה נכשלה"))}
 
 // @S:filters
 function visible(){
