@@ -6,23 +6,41 @@
 <meta name="page-type" content="software"><meta name="site-kind" content="software">
 <title>הבית הבא שלי – השוואת דירות</title>
 <meta name="description" content="מעקב, השוואה ודירוג דירות לקנייה, עם תגיות אימוג'י ומחיר למ״ר מחושב.">
-<meta name="theme-color" content="#0f5c4d">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏠</text></svg>">
+<meta name="theme-color" content="#14392f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2314392f%22/><path d=%22M7 26V13l9-7 9 7v13M13 26v-7h6v7%22 fill=%22none%22 stroke=%22%23d3b077%22 stroke-width=%222%22 stroke-linejoin=%22round%22/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 <a class="skip" href="#main">דלג לתוכן</a>
 <header class="top"><div class="wrap bar">
-  <h1 class="brand">🏠 הבית הבא שלי</h1>
-  <div id="userbox" hidden><span id="uname"></span><button class="btn ghost" id="logout">יציאה</button></div>
+  <a class="brand" href="./" aria-label="הבית הבא שלי">
+    <svg class="mark" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="currentColor"/><path d="M7 26V13l9-7 9 7v13M13 26v-7h6v7" fill="none" stroke="var(--acc-ink)" stroke-width="2" stroke-linejoin="round"/></svg>
+    <span>הבית הבא שלי</span>
+  </a>
+  <div id="userbox" hidden><span id="uname"></span><button class="btn ghost sm" id="logout">יציאה</button></div>
 </div></header>
 
 <main id="main">
 <!-- @S:auth -->
-<section id="auth" class="wrap auth" hidden>
-  <div class="auth-card">
+<section id="auth" class="auth" hidden>
+  <div class="auth-art" aria-hidden="true">
+    <svg class="skyline" viewBox="0 0 600 420" preserveAspectRatio="xMidYMax slice" fill="none" stroke="currentColor" stroke-width="1.2">
+      <path d="M0 400H600"/>
+      <path d="M40 400V210l70-50 70 50v190M110 400v-90M70 260h80M70 300h80"/>
+      <path d="M210 400V120h120v280M230 160h20M270 160h20M310 160h0M230 210h20M270 210h20M230 260h20M270 260h20M230 310h20M270 310h20M290 400v-50h30v50"/>
+      <path d="M370 400V230h90v170M385 260h20M425 260h20M385 310h20M425 310h20M370 230l45-34 45 34"/>
+      <path d="M490 400V170l60-40 50 40v230M510 220h20M560 220h20M510 280h20M560 280h20"/>
+    </svg>
+    <ul class="auth-points">
+      <li>מחיר למ״ר מחושב לכל דירה</li>
+      <li>תגיות לפי מה שחשוב לכם</li>
+      <li>מסונכרן בין כל המכשירים</li>
+    </ul>
+  </div>
+  <div class="auth-card" data-enter>
+    <p class="eyebrow">חיפוש דירה</p>
     <h2>כל הדירות במקום אחד</h2>
     <p class="muted">משווים, מדרגים ומחליטים. כל משתמש מקבל מרחב פרטי ומסונכרן.</p>
     <button class="btn google" id="gbtn" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>המשך עם Google</button>
@@ -39,18 +57,28 @@
 
 <!-- @S:dashboard -->
 <section id="dash" class="wrap" hidden>
+  <div class="hero" data-enter>
+    <div>
+      <p class="eyebrow">המאגר שלי</p>
+      <h2 class="h-display">הדירות שבחרתי</h2>
+    </div>
+    <button class="btn primary" id="add2" type="button">＋ דירה חדשה</button>
+  </div>
+  <div id="kpis" class="kpis" data-enter></div>
   <div class="toolbar">
-    <input id="q" type="search" placeholder="חיפוש כתובת, שכונה או הערה" aria-label="חיפוש">
+    <label class="search"><span class="sr">חיפוש</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="חיפוש כתובת, שכונה או הערה" aria-label="חיפוש">
+    </label>
     <select id="sort" aria-label="מיון">
       <option value="rating">דירוג גבוה</option><option value="ppsqm">מחיר למ״ר נמוך</option>
       <option value="price">מחיר נמוך</option><option value="size">גודל גדול</option><option value="new">הוספו לאחרונה</option>
     </select>
     <select id="statusf" aria-label="סטטוס"><option value="">כל הסטטוסים</option></select>
     <div class="seg" role="group" aria-label="תצוגה"><button id="vcards" aria-pressed="true">כרטיסים</button><button id="vtable" aria-pressed="false">טבלה</button></div>
-    <button class="btn ghost" id="tagmgr">🏷️ ניהול תגיות</button>
+    <button class="btn ghost" id="tagmgr">ניהול תגיות</button>
   </div>
   <div id="tagfilter" class="chips" aria-label="סינון לפי תגיות"></div>
-  <p id="stats" class="muted stats"></p>
   <div id="list"></div>
   <button class="fab" id="add" aria-label="הוספת דירה">＋ דירה חדשה</button>
 </section>
@@ -58,7 +86,7 @@
 
 <!-- @S:dialog-apartment -->
 <dialog id="dlg"><form id="aform" method="dialog" novalidate>
-  <header><h2 id="dtitle">דירה חדשה</h2><button type="button" class="x" data-close aria-label="סגירה">✕</button></header>
+  <header><div><p class="eyebrow">פרטי נכס</p><h2 id="dtitle">דירה חדשה</h2></div><button type="button" class="x" data-close aria-label="סגירה">✕</button></header>
   <div class="grid2">
     <label class="full">כתובת / שם<input name="title" required placeholder="לדוגמה: הרצל 12"></label>
     <label>שכונה<input name="hood"></label>
@@ -79,7 +107,7 @@
 
 <!-- @S:dialog-tags -->
 <dialog id="tdlg"><div class="tform">
-  <header><h2>ניהול תגיות</h2><button type="button" class="x" data-close aria-label="סגירה">✕</button></header>
+  <header><div><p class="eyebrow">התאמה אישית</p><h2>ניהול תגיות</h2></div><button type="button" class="x" data-close aria-label="סגירה">✕</button></header>
   <div id="tagrows"></div>
   <button class="btn ghost" id="tagadd">＋ תגית חדשה</button>
   <footer><span class="sp"></span><button class="btn primary" data-close>סיום</button></footer>
