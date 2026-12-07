@@ -23,6 +23,8 @@ const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36);
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),2600)};
 const tagOf=id=>S.tags.find(t=>t.id===id);
 const stars=n=>`<span class="stars" aria-label="דירוג ${n||0} מתוך 5">${[1,2,3,4,5].map(i=>`<span class="${i<=n?"on":""}">★</span>`).join("")}</span>`;
+const stat=s=>`<span class="st" data-st="${Math.max(0,STATUSES.indexOf(s||"חדש"))}">${esc(s||"חדש")}</span>`;
+const PH=`<svg class="ph-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 270H400M50 270V150l60-44 60 44v120M110 270v-60M80 190h60M210 270V90h100v180M230 130h16M274 130h16M230 180h16M274 180h16M230 230h16M274 230h16M330 270V170h56v100"/></svg>`;
 
 // @S:auth
 let signup=false;
@@ -60,11 +62,12 @@ function visible(){
 function card(a,bestId){
   const p=pps(a),emo=(a.tags||[]).map(tagOf).filter(Boolean);
   return `<article class="card ${a.status==="נפסל"?"is-out":""}" data-id="${a.id}" tabindex="0" role="button" aria-label="עריכת ${esc(a.title)}">
-  <div class="ph">🏠${a.image?`<img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}<span class="badge">${esc(a.status||"חדש")}</span>${a.id===bestId?`<span class="badge best">הכי משתלם למ״ר</span>`:""}</div>
-  <div class="cb"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(a.title)}</h3>${stars(a.rating)}</div>
+  <div class="ph">${PH}${a.image?`<img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:""}${stat(a.status)}${a.id===bestId?`<span class="best">הכי משתלם למ״ר</span>`:""}</div>
+  <div class="cb"><div class="crow"><span class="price">${a.price?nf(a.price)+"<small>₪</small>":"—"}</span>${stars(a.rating)}</div>
+  ${p?`<div class="pp">${nf(p)} ₪ למ״ר</div>`:""}
+  <h3>${esc(a.title)}</h3>
   ${a.hood?`<div class="hood">${esc(a.hood)}</div>`:""}
-  <div><span class="price">${a.price?nf(a.price)+" ₪":"—"}</span> <span class="pp">${p?nf(p)+" ₪/מ״ר":""}</span></div>
-  <div class="facts"><span>${nf(a.size)} מ״ר</span><span>${nf(a.rooms)} חדרים</span><span>קומה ${nf(a.floor)}</span></div>
+  <div class="facts"><span><b>${nf(a.size)}</b> מ״ר</span><span><b>${nf(a.rooms)}</b> חדרים</span><span>קומה <b>${nf(a.floor)}</b></span></div>
   ${emo.length?`<div class="emo">${emo.map(t=>`<span title="${esc(t.label)}" aria-label="${esc(t.label)}">${esc(t.emoji)}</span>`).join("")}</div>`:""}
   ${a.notes?`<div class="note">${esc(a.notes)}</div>`:""}
   ${a.link?`<a class="lnk" href="${esc(a.link)}" target="_blank" rel="noopener">למודעה ↗</a>`:""}</div></article>`}
@@ -72,17 +75,18 @@ function card(a,bestId){
 // @S:table
 function table(rows,bestId){
   const maxR=Math.max(0,...rows.map(a=>a.rating||0));
-  return `<div class="tw"><table><thead><tr><th>דירה</th><th>שכונה</th><th>מחיר</th><th>מ״ר</th><th>₪/מ״ר</th><th>חדרים</th><th>קומה</th><th>דירוג</th><th>תגיות</th><th></th></tr></thead><tbody>${rows.map(a=>`<tr data-id="${a.id}" tabindex="0"><td><b>${esc(a.title)}</b></td><td>${esc(a.hood)}</td><td>${nf(a.price)}</td><td>${nf(a.size)}</td><td class="${a.id===bestId?"win":""}">${nf(pps(a))}</td><td>${nf(a.rooms)}</td><td>${nf(a.floor)}</td><td class="${a.rating&&a.rating===maxR?"win":""}">${stars(a.rating)}</td><td>${(a.tags||[]).map(tagOf).filter(Boolean).map(t=>t.emoji).join(" ")}</td><td>${a.link?`<a href="${esc(a.link)}" target="_blank" rel="noopener">קישור</a>`:""}</td></tr>`).join("")}</tbody></table></div>`}
+  return `<div class="tw"><table><thead><tr><th>דירה</th><th>שכונה</th><th>סטטוס</th><th>מחיר</th><th>מ״ר</th><th>₪/מ״ר</th><th>חדרים</th><th>קומה</th><th>דירוג</th><th>תגיות</th><th></th></tr></thead><tbody>${rows.map(a=>`<tr data-id="${a.id}" tabindex="0"><td><b>${esc(a.title)}</b></td><td>${esc(a.hood)}</td><td>${stat(a.status)}</td><td>${nf(a.price)}</td><td>${nf(a.size)}</td><td class="${a.id===bestId?"win":""}">${nf(pps(a))}</td><td>${nf(a.rooms)}</td><td>${nf(a.floor)}</td><td class="${a.rating&&a.rating===maxR?"win":""}">${stars(a.rating)}</td><td>${(a.tags||[]).map(tagOf).filter(Boolean).map(t=>t.emoji).join(" ")}</td><td>${a.link?`<a href="${esc(a.link)}" target="_blank" rel="noopener">קישור</a>`:""}</td></tr>`).join("")}</tbody></table></div>`}
 
 // @S:render
 function render(){
   if(!S.user)return;
-  const rows=visible(),withP=rows.filter(pps),best=withP.length>1?withP.reduce((m,a)=>pps(a)<pps(m)?a:m).id:null;
+  const rows=visible(),withP=rows.filter(pps),bestA=withP.length?withP.reduce((m,a)=>pps(a)<pps(m)?a:m):null,best=withP.length>1?bestA.id:null;
   const L=$("#list");L.className=S.view==="cards"?"cards":"";
   L.innerHTML=!S.apts.length?`<div class="empty"><b>עוד אין דירות</b>לחצו על ״דירה חדשה״ כדי להתחיל</div>`:!rows.length?`<div class="empty"><b>אין תוצאות</b>נסו לנקות סינון</div>`:S.view==="cards"?rows.map(a=>card(a,best)).join(""):table(rows,best);
   $("#tagfilter").innerHTML=S.tags.map(t=>`<button class="chip" data-tag="${t.id}" aria-pressed="${S.filter.has(t.id)}">${esc(t.emoji)} ${esc(t.label)}</button>`).join("");
   const avg=withP.length?Math.round(withP.reduce((s,a)=>s+pps(a),0)/withP.length):null;
-  $("#stats").textContent=`${rows.length} דירות`+(avg?` · ממוצע ${nf(avg)} ₪/מ״ר`:"");
+  const pend=rows.filter(a=>a.status==="בהתלבטות").length;
+  $("#kpis").innerHTML=[[rows.length,"דירות ברשימה"],[avg?nf(avg)+" ₪":"—","ממוצע למ״ר"],[bestA?nf(pps(bestA))+" ₪":"—","הנמוך ביותר למ״ר"],[pend,"בהתלבטות"]].map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join("");
   $("#statusf").innerHTML=`<option value="">כל הסטטוסים</option>`+STATUSES.map(s=>`<option ${S.status===s?"selected":""}>${s}</option>`).join("");
   $("#vcards").setAttribute("aria-pressed",S.view==="cards");$("#vtable").setAttribute("aria-pressed",S.view==="table");
   if($("#dlg").open)drawFormTags();
@@ -120,7 +124,7 @@ $("#tagrows").addEventListener("click",e=>{if(!e.target.closest("[data-deltag]")
   S.tags=S.tags.filter(t=>t.id!==id);S.filter.delete(id);S.apts.forEach(a=>{if((a.tags||[]).includes(id))saveApt({...a,tags:a.tags.filter(x=>x!==id)})});saveTags();drawTagRows()});
 
 // @S:events
-$("#add").onclick=()=>openForm();
+$("#add").onclick=()=>openForm();$("#add2").onclick=()=>openForm();
 $("#q").oninput=e=>{S.q=e.target.value;render()};
 $("#sort").onchange=e=>{S.sort=e.target.value;render()};
 $("#statusf").onchange=e=>{S.status=e.target.value;render()};
