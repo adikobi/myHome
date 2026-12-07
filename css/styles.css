@@ -242,6 +242,29 @@ td.win{color:var(--brass);font-weight:700}td.win::before{content:"● ";font-siz
 td a{display:inline-flex;align-items:center;min-height:44px}
 @media(hover:hover) and (pointer:fine){tbody tr:hover td{background:var(--good)}}
 
+/* @S:todos */
+legend .cnt{font-variant-numeric:tabular-nums;color:var(--acc);font-weight:600;margin-inline-start:6px}
+.todos{background:var(--fill);border-radius:var(--r);overflow:hidden;transition:background-color 160ms,box-shadow 200ms var(--ease-out)}
+.todos:focus-within{background:var(--card);box-shadow:0 0 0 1px var(--acc),0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+.todolist{list-style:none;margin:0;padding:0}
+.todo{display:grid;grid-template-columns:auto 1fr 44px;align-items:center;gap:4px;padding-inline-start:14px;border-bottom:1px solid var(--sep)}
+.todo .ttext,.todo-add input{background:transparent;border:0;border-radius:0;box-shadow:none;min-height:46px;padding:0 6px;font-size:1.0625rem}
+.todo .ttext:focus,.todo-add input:focus,.todo .ttext:hover,.todo-add input:hover{background:transparent;box-shadow:none;border:0}
+.todo .ttext{transition:color 200ms,text-decoration-color 200ms;text-decoration:line-through transparent}
+.todo.done .ttext{color:var(--muted);text-decoration-color:currentColor}
+.todo .x{background:transparent;margin:0;width:32px;height:32px;min-height:32px;justify-self:center}
+.todo .tchk{width:24px;height:24px;min-height:24px;padding:0;border-radius:50%;background-color:transparent;border:1.5px solid color-mix(in srgb,var(--muted) 70%,transparent);cursor:pointer;background-repeat:no-repeat;background-position:center;background-size:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fffdf8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E");transition:background-color 180ms,border-color 180ms,background-size 320ms var(--ease-out),transform 320ms var(--ease-out)}
+.todo .tchk:hover:not(:checked){background-color:var(--fill)}
+.todo .tchk:active{transform:scale(.88);transition-duration:80ms}
+.todo .tchk:checked{background-color:var(--acc);border-color:var(--acc);background-size:14px}
+.todo .tchk:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px;box-shadow:none;border-color:var(--acc)}
+.todo-add{display:flex;align-items:center;gap:4px;padding-inline:14px 6px}
+.todo-add input{flex:1;min-width:0;padding-inline:0}
+.todo-add .btn{flex:none}
+.tdc{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+@media(prefers-color-scheme:dark){.todo .tchk{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231a1408' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E")}}
+@media(prefers-reduced-motion:reduce){.todo .tchk,.todo .ttext{transition-duration:1ms}.todo .tchk:active{transform:none}}
+
 /* @S:dialogs */
 dialog{border:1px solid var(--line);border-radius:var(--r-lg);padding:0;width:min(660px,calc(100vw - 24px));max-height:min(92dvh,900px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px #0007;overscroll-behavior:contain;margin:auto}
 dialog[open]{animation:pop 220ms var(--ease-out)}
