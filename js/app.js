@@ -1,4 +1,4 @@
-/* Single-module app. Search "@S:" to jump: imports, defaults, state, utils, auth, data, filters, cards, table, render, dialogs, form, tags, events */
+/* Single-module app. Search "@S:" to jump: imports, defaults, state, utils, auth, data, filters, cards, table, render, dialogs, form, todos, tags, events */
 // @S:imports
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -11,7 +11,7 @@ const DEFAULT_TAGS=[["🌳","גינה"],["🪴","מרפסת"],["🛡️","מקל
 const STATUSES=["חדש","מעניין","ביקרתי","בהתלבטות","נפסל"];
 
 // @S:state
-const S={user:null,apts:[],tags:DEFAULT_TAGS,view:"cards",sort:"rating",q:"",status:"",filter:new Set(),editing:null,rating:0,ftags:new Set(),unsub:[],loaded:false,stagger:true};
+const S={user:null,apts:[],tags:DEFAULT_TAGS,view:"cards",sort:"rating",q:"",status:"",filter:new Set(),editing:null,rating:0,todos:[],ftags:new Set(),unsub:[],loaded:false,stagger:true};
 
 // @S:utils
 const $=(s,r=document)=>r.querySelector(s);
@@ -80,6 +80,7 @@ function card(a,bestId,i=0){
   <div class="facts"><span><b>${nf(a.size)}</b> מ״ר</span><span><b>${nf(a.rooms)}</b> חדרים</span><span>קומה <b>${nf(a.floor)}</b></span></div>
   ${emo.length?`<div class="emo">${emo.map(t=>`<span title="${esc(t.label)}" aria-label="${esc(t.label)}">${esc(t.emoji)}</span>`).join("")}</div>`:""}
   ${a.notes?`<div class="note">${esc(a.notes)}</div>`:""}
+  ${(a.todos||[]).length?`<div class="tdc" aria-label="משימות שהושלמו">☑ ${a.todos.filter(t=>t.done).length}/${a.todos.length} משימות</div>`:""}
   ${a.link?`<a class="lnk" href="${esc(a.link)}" target="_blank" rel="noopener">למודעה ↗</a>`:""}</div></article>`}
 const skel=()=>Array.from({length:6},()=>`<div class="skel" aria-hidden="true"><i></i><b></b><b></b></div>`).join("");
 
@@ -135,22 +136,36 @@ $("#tdlg").addEventListener("click",e=>{if(e.target===e.currentTarget)closeDlg(e
 const F=()=>$("#aform");
 function drawStars(){$("#stars").innerHTML=[1,2,3,4,5].map(i=>`<button type="button" class="star ${i<=S.rating?"on":""}" data-s="${i}" aria-label="${i} כוכבים">★</button>`).join("")}
 function drawFormTags(){$("#formtags").innerHTML=S.tags.map(t=>`<button type="button" class="chip" data-ft="${t.id}" aria-pressed="${S.ftags.has(t.id)}">${esc(t.emoji)} ${esc(t.label)}</button>`).join("")}
+function drawTodos(){const n=S.todos.length;
+  $("#todolist").innerHTML=S.todos.map(t=>`<li class="todo ${t.done?"done":""}" data-tid="${t.id}"><input type="checkbox" class="tchk" ${t.done?"checked":""} aria-label="סימון משימה כבוצעה"><input class="ttext" value="${esc(t.text)}" autocomplete="off" enterkeyhint="next" aria-label="משימה"><button type="button" class="x" data-td aria-label="מחיקת משימה">✕</button></li>`).join("");
+  todoCount()}
+function todoCount(){const n=S.todos.length;$("#todocount").textContent=n?`${S.todos.filter(t=>t.done).length}/${n}`:""}
+function addTodo(){const i=$("#todonew"),v=i.value.trim();if(!v)return i.focus();S.todos.push({id:uid(),text:v,done:false});i.value="";drawTodos();i.focus()}
+function collectTodos(){const l=S.todos.map(t=>({id:t.id,text:t.text.trim(),done:!!t.done})).filter(t=>t.text),p=$("#todonew").value.trim();if(p)l.push({id:uid(),text:p,done:false});return l}
 function liveP(){const p=pps({price:num(F().price.value),size:num(F().size.value)});$("#live").textContent=p?`מחיר למ״ר: ${nf(p)} ₪`:""}
 function openForm(id){
-  const a=S.apts.find(x=>x.id===id)||{};S.editing=a.id||null;S.rating=a.rating||0;S.ftags=new Set(a.tags||[]);
+  const a=S.apts.find(x=>x.id===id)||{};S.editing=a.id||null;S.rating=a.rating||0;S.ftags=new Set(a.tags||[]);S.todos=(a.todos||[]).map(t=>({...t}));
   const f=F();f.reset();["title","hood","link","image","notes"].forEach(k=>f[k].value=a[k]||"");
   ["price","size","rooms","floor"].forEach(k=>f[k].value=a[k]??"");
   f.status.innerHTML=STATUSES.map(s=>`<option ${s===(a.status||"חדש")?"selected":""}>${s}</option>`).join("");
   $("#dtitle").textContent=id?"עריכת דירה":"דירה חדשה";$("#del").hidden=!id;
-  drawStars();drawFormTags();liveP();$("#dlg").showModal();$("#dlg").scrollTop=0;
+  drawStars();drawFormTags();drawTodos();liveP();$("#dlg").showModal();$("#dlg").scrollTop=0;
 }
 F().onsubmit=e=>{e.preventDefault();const f=F();
   if(!f.title.value.trim()){f.title.focus();return toast("חסרה כתובת או שם")}
   saveApt({id:S.editing||uid(),created:(S.apts.find(x=>x.id===S.editing)||{}).created||Date.now(),title:f.title.value.trim(),hood:f.hood.value.trim(),status:f.status.value,link:f.link.value.trim(),image:f.image.value.trim(),
-    price:num(f.price.value),size:num(f.size.value),rooms:num(f.rooms.value),floor:num(f.floor.value),rating:S.rating,tags:[...S.ftags],notes:f.notes.value.trim()});
+    price:num(f.price.value),size:num(f.size.value),rooms:num(f.rooms.value),floor:num(f.floor.value),rating:S.rating,tags:[...S.ftags],notes:f.notes.value.trim(),todos:collectTodos()});
   closeDlg($("#dlg"))};
 $("#del").onclick=()=>{const a=S.apts.find(x=>x.id===S.editing);if(!a)return;delApt(a.id);closeDlg($("#dlg"));toast("הדירה נמחקה",{label:"ביטול",fn:()=>saveApt(a)})};
 F().addEventListener("input",liveP);
+
+// @S:todos  (checklist inside the apartment dialog; saved as apartment.todos [{id,text,done}])
+$("#todoadd").onclick=addTodo;
+$("#todonew").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addTodo()}};
+$("#todolist").onkeydown=e=>{if(e.key==="Enter"&&e.target.classList.contains("ttext")){e.preventDefault();$("#todonew").focus()}};
+$("#todolist").addEventListener("input",e=>{if(!e.target.classList.contains("ttext"))return;const r=e.target.closest("[data-tid]"),t=S.todos.find(x=>x.id===r.dataset.tid);if(t)t.text=e.target.value});
+$("#todolist").addEventListener("change",e=>{if(!e.target.classList.contains("tchk"))return;const r=e.target.closest("[data-tid]"),t=S.todos.find(x=>x.id===r.dataset.tid);if(!t)return;t.done=e.target.checked;r.classList.toggle("done",t.done);todoCount()});
+$("#todolist").addEventListener("click",e=>{const b=e.target.closest("[data-td]");if(!b)return;const id=b.closest("[data-tid]").dataset.tid;S.todos=S.todos.filter(x=>x.id!==id);drawTodos();$("#todonew").focus()});
 
 // @S:tags  (custom tag manager: add / edit / delete)
 function drawTagRows(){$("#tagrows").innerHTML=S.tags.map(t=>`<div class="trow" data-id="${t.id}"><input value="${esc(t.emoji)}" data-k="emoji" maxlength="8" aria-label="אימוג'י"><input value="${esc(t.label)}" data-k="label" enterkeyhint="done" aria-label="שם התגית"><button class="btn danger" type="button" data-deltag aria-label="מחיקת תגית">${TRASH}</button></div>`).join("")}
