@@ -265,6 +265,23 @@ legend .cnt{font-variant-numeric:tabular-nums;color:var(--acc);font-weight:600;m
 @media(prefers-color-scheme:dark){.todo .tchk{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231a1408' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E")}}
 @media(prefers-reduced-motion:reduce){.todo .tchk,.todo .ttext{transition-duration:1ms}.todo .tchk:active{transform:none}}
 
+/* @S:share */
+.share-note{margin:0 0 14px;color:var(--muted);font-size:.95rem;line-height:1.5}
+.share-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.share-actions .btn{flex:1 1 140px}
+#surl{font-size:.92rem;text-overflow:ellipsis}
+#sharebtn svg{flex:none}
+#soff .btn{width:100%}
+/* read-only viewer (?share=TOKEN) */
+body.viewer #add,body.viewer #add2,body.viewer #tagmgr,body.viewer #sharebtn,body.viewer .fab{display:none!important}
+form.ro #save,form.ro #del,form.ro .todo-add,form.ro .todo .x,form.ro .chip[aria-pressed=false]{display:none!important}
+form.ro input:disabled,form.ro select:disabled,form.ro textarea:disabled{opacity:1;cursor:default;-webkit-text-fill-color:var(--ink)}
+form.ro .chip:disabled,form.ro button.star:disabled,form.ro .tchk:disabled{opacity:1;cursor:default}
+form.ro select:disabled{background-image:none}
+form.ro select:disabled::picker-icon{display:none}
+form.ro .todo .ttext:disabled{-webkit-text-fill-color:currentColor}
+form.ro .todo.done .ttext:disabled{-webkit-text-fill-color:var(--muted)}
+
 /* @S:dialogs */
 dialog{border:1px solid var(--line);border-radius:var(--r-lg);padding:0;width:min(660px,calc(100vw - 24px));max-height:min(92dvh,900px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px #0007;overscroll-behavior:contain;margin:auto}
 dialog[open]{animation:pop 220ms var(--ease-out)}
