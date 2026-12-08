@@ -21,7 +21,7 @@
     <svg class="mark" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="currentColor"/><path d="M7 26V13l9-7 9 7v13M13 26v-7h6v7" fill="none" stroke="var(--acc-ink)" stroke-width="2" stroke-linejoin="round"/></svg>
     <span>הבית הבא שלי</span>
   </a>
-  <div id="userbox" hidden><span id="uname"></span><button class="btn ghost sm" id="logout" type="button">יציאה</button></div>
+  <div id="userbox" hidden><span id="uname"></span><button class="btn ghost sm" id="sharebtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>שיתוף</button><button class="btn ghost sm" id="logout" type="button">יציאה</button></div>
 </div></header>
 
 <main id="main">
@@ -99,7 +99,8 @@
     <label class="full">קישור למודעה<input name="link" type="url" dir="ltr" inputmode="url" autocapitalize="off" placeholder="https://"></label>
     <label class="full">קישור לתמונה<input name="image" type="url" dir="ltr" inputmode="url" autocapitalize="off" placeholder="https://"></label>
     <label>מחיר (₪)<input name="price" type="number" min="0" inputmode="numeric" enterkeyhint="next"></label>
-    <label>גודל (מ״ר)<input name="size" type="number" min="0" inputmode="decimal" enterkeyhint="next"></label>
+    <label>שטח בנוי (מ״ר)<input name="built" type="number" min="0" inputmode="decimal" enterkeyhint="next"></label>
+    <label>שטח כולל (מ״ר)<input name="total" type="number" min="0" inputmode="decimal" enterkeyhint="next"></label>
     <label>חדרים<input name="rooms" type="number" min="0" step="0.5" inputmode="decimal" enterkeyhint="next"></label>
     <label>קומה<input name="floor" type="number" inputmode="numeric" enterkeyhint="next"></label>
   </div>
@@ -120,6 +121,21 @@
   <header><div><p class="eyebrow">התאמה אישית</p><h2 id="ttitle">ניהול תגיות</h2></div><button type="button" class="x" data-close aria-label="סגירה">✕</button></header>
   <div id="tagrows"></div>
   <button class="btn ghost" id="tagadd" type="button">＋ תגית חדשה</button>
+  <footer><span class="sp"></span><button class="btn primary" type="button" data-close>סיום</button></footer>
+</div></dialog>
+<!-- @S:dialog-share -->
+<dialog id="sdlg" aria-labelledby="stitle"><div class="tform">
+  <header><div><p class="eyebrow">צפייה בלי התחברות</p><h2 id="stitle">שיתוף הרשימה</h2></div><button type="button" class="x" data-close aria-label="סגירה">✕</button></header>
+  <div id="soff">
+    <p class="share-note">יוצרים קישור שמאפשר לכל מי שמקבל אותו לראות את כל הדירות, התגיות והמשימות, בלי אימייל וסיסמה. הצפייה היא לקריאה בלבד.</p>
+    <button class="btn primary" id="sstart" type="button">יצירת קישור שיתוף</button>
+  </div>
+  <div id="son" hidden>
+    <p class="share-note">כל מי שמחזיק בקישור יכול לצפות ברשימה (לקריאה בלבד). השינויים שלכם מתעדכנים אצלו אוטומטית.</p>
+    <label>קישור לצפייה<input id="surl" readonly dir="ltr" autocomplete="off" spellcheck="false"></label>
+    <div class="share-actions"><button class="btn primary" id="scopy" type="button">העתקת קישור</button><button class="btn" id="snative" type="button" hidden>שליחה…</button></div>
+    <div class="share-actions"><button class="btn ghost" id="snew" type="button">קישור חדש</button><button class="btn danger" id="sstop" type="button">ביטול שיתוף</button></div>
+  </div>
   <footer><span class="sp"></span><button class="btn primary" type="button" data-close>סיום</button></footer>
 </div></dialog>
 <div id="toast" popover="manual" role="status" aria-live="polite"></div>
