@@ -16,6 +16,7 @@ button,input,select,textarea,summary{touch-action:manipulation}
 .top{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
 .brand{display:inline-flex;align-items:center;gap:10px;color:var(--acc);text-decoration:none;font:700 1.25rem/1 var(--serif);min-height:44px}
+.brand .mark{width:32px;height:32px;border-radius:8px;object-fit:cover;display:block;flex:none}
 .brand span{color:var(--ink)}
 #userbox{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--muted);min-width:0}
 #uname{max-width:28vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
