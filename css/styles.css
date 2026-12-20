@@ -274,7 +274,7 @@ legend .cnt{font-variant-numeric:tabular-nums;color:var(--acc);font-weight:600;m
 #sharebtn svg{flex:none}
 #soff .btn{width:100%}
 /* read-only viewer (?share=TOKEN) */
-body.viewer #add,body.viewer #add2,body.viewer #tagmgr,body.viewer #sharebtn,body.viewer .fab{display:none!important}
+body.viewer:not(.collab) #add,body.viewer:not(.collab) #add2,body.viewer #tagmgr,body.viewer #sharebtn,body.viewer:not(.collab) .fab{display:none!important}
 form.ro #save,form.ro #del,form.ro .todo-add,form.ro .todo .x,form.ro .chip[aria-pressed=false]{display:none!important}
 form.ro input:disabled,form.ro select:disabled,form.ro textarea:disabled{opacity:1;cursor:default;-webkit-text-fill-color:var(--ink)}
 form.ro .chip:disabled,form.ro button.star:disabled,form.ro .tchk:disabled{opacity:1;cursor:default}
@@ -330,3 +330,18 @@ fieldset{border:0;padding:0;margin:0}legend{font-size:.82rem;color:var(--muted);
   .ph img,.card,#toast{transition-property:opacity!important}
   #toast{transform:none}
 }
+
+/* account, reorder, collaboration */
+.rowlinks{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tform form{padding:0}
+.grip{position:absolute;bottom:10px;inset-inline-end:10px;z-index:2;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--card);color:var(--ink);font-size:1.15rem;line-height:1;box-shadow:var(--sh);cursor:grab;touch-action:none;user-select:none}
+.tw .grip{position:static;display:inline-grid;vertical-align:middle;margin-inline-start:6px;box-shadow:none;border:1px solid var(--line)}
+.dragging{opacity:.55;outline:2px dashed var(--acc);outline-offset:2px;z-index:5}
+.dragging .grip{cursor:grabbing}
+.pend{box-shadow:0 0 0 3px hsl(var(--ph,30) 75% 50%)}
+tr.pend td{background:hsl(var(--ph,30) 70% 50%/.16)}
+.pdel{opacity:.6}.pdel h3,.pdel td b{text-decoration:line-through}
+.pbadge{position:absolute;bottom:10px;inset-inline-start:10px;z-index:1;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:hsl(var(--ph,30) 70% 42%);color:#fff;border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:700}
+.pending{display:grid;gap:8px;margin:0 0 16px}.pending[hidden]{display:none}
+.pitem{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 14px;border-radius:var(--r);background:hsl(var(--ph,30) 70% 50%/.14);border-inline-start:4px solid hsl(var(--ph,30) 70% 45%);font-size:.92rem}
+.pact{display:flex;gap:6px}
