@@ -345,3 +345,4 @@ tr.pend td{background:hsl(var(--ph,30) 70% 50%/.16)}
 .pending{display:grid;gap:8px;margin:0 0 16px}.pending[hidden]{display:none}
 .pitem{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 14px;border-radius:var(--r);background:hsl(var(--ph,30) 70% 50%/.14);border-inline-start:4px solid hsl(var(--ph,30) 70% 45%);font-size:.92rem}
 .pact{display:flex;gap:6px}
+.pdiff{flex:1 1 100%;margin:4px 0 0;padding:0;list-style:none;display:grid;gap:3px;font-size:.88rem;color:var(--muted)}.pdiff b{color:var(--ink)}.pdiff s{opacity:.7}
