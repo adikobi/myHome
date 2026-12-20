@@ -44,7 +44,9 @@ const lock=()=>S.ro&&!S.collab,ord=a=>a.order??a.created??0,nextOrder=()=>Math.m
 const hue=s=>[...String(s)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7)%360;
 const LBL={title:"כתובת",hood:"שכונה",status:"סטטוס",link:"קישור",image:"תמונה",price:"מחיר",built:"שטח בנוי",total:"שטח כולל",rooms:"חדרים",floor:"קומה",rating:"דירוג",tags:"תגיות",notes:"הערות",todos:"משימות"};
 const nz=v=>v===""||v==null||(Array.isArray(v)&&!v.length)?null:v;
-const diff=(b,n)=>Object.keys(LBL).filter(k=>JSON.stringify(nz(k==="built"?built(b):b[k]))!==JSON.stringify(nz(n[k]))).map(k=>LBL[k]);
+const val=(o,k)=>k==="built"?built(o):o[k];
+const fmt=(k,v)=>{v=nz(v);if(v===null)return"—";if(k==="tags")return v.map(tagOf).filter(Boolean).map(t=>t.emoji+" "+t.label).join(", ")||"—";if(k==="todos")return v.map(t=>(t.done?"☑ ":"☐ ")+t.text).join(", ");if(k==="rating")return"★".repeat(v);if(k==="price")return nf(v)+" ₪";v=String(v);return v.length>160?v.slice(0,160)+"…":v};
+const diffs=(b,n)=>Object.keys(LBL).filter(k=>JSON.stringify(nz(val(b,k)))!==JSON.stringify(nz(n[k]))).map(k=>[LBL[k],fmt(k,val(b,k)),fmt(k,n[k])]);
 /* apartments + pending proposals: collaborators see their own proposal applied; the owner sees the original, flagged */
 const list=()=>{if(!S.props.length)return S.apts;const m=new Map(S.apts.map(a=>[a.id,a]));
   S.props.forEach(p=>{const b=m.get(p.aptId);if(!b&&S.ro&&p.apt)m.set(p.aptId,{...p.apt,_p:p});else if(b)m.set(b.id,{...(S.ro&&p.apt?p.apt:b),_p:p,_del:p.apt===null})});return[...m.values()]};
@@ -96,14 +98,14 @@ function watchProps(){S.pu?.();S.pu=null;S.props=[];S.pt=S.share;
   if(S.share)S.pu=onSnapshot(collection(db,"shares",S.share,"proposals"),s=>{S.props=s.docs.map(d=>({...d.data(),id:d.id}));render()},()=>{});render()}
 function propose(a,del){const u=S.cu,{_p,_del,...c}=a,id=u.uid+"_"+c.id,p={aptId:c.id,uid:u.uid,by:u.displayName||u.email,at:Date.now(),apt:del?null:c,isNew:!S.apts.some(x=>x.id===c.id)};
   S.props=[...S.props.filter(x=>x.id!==id),{...p,id}];render();
-  setDoc(doc(db,"shares",SHARE_TOKEN,"proposals",id),p).then(()=>toast("השינוי נשלח לאישור הבעלים")).catch(()=>toast("השליחה נכשלה"))}
+  setDoc(doc(db,"shares",SHARE_TOKEN,"proposals",id),p).then(()=>toast("השינוי נשלח לאישור הבעלים")).catch(x=>{console.error(x);toast("השליחה נכשלה: "+(x.code||""))})}
 function decide(id,ok){const p=S.props.find(x=>x.id===id);if(!p)return;
   if(ok&&!S.ro)p.apt===null?delApt(p.aptId):saveApt({...p.apt,order:S.apts.find(x=>x.id===p.aptId)?.order??p.apt.order??nextOrder()});
   S.props=S.props.filter(x=>x!==p);render();
   deleteDoc(doc(db,"shares",S.ro?SHARE_TOKEN:S.share,"proposals",id)).catch(()=>toast("הפעולה נכשלה"))}
 function renderPending(){const el=$("#pending");el.hidden=!S.props.length;const NO=["שינוי","הוספה","מחיקה"];
-  el.innerHTML=S.props.map(p=>{const b=S.apts.find(x=>x.id===p.aptId),t=esc((p.apt||b||{}).title||""),d=p.apt&&b?diff(b,p.apt).join(", "):"",n=NO[p.apt===null?2:p.isNew?1:0];
-    return `<div class="pitem" style="--ph:${hue(p.uid)}"><span>${S.ro?`<b>ממתין לאישור</b> — ${n}`:`<b>${esc(p.by)}</b> מציע/ה ${n}`}: <b>${t}</b>${d?` (${esc(d)})`:""}</span><span class="pact">${S.ro?`<button class="btn ghost sm" type="button" data-pc="${p.id}">ביטול</button>`:`<button class="btn primary sm" type="button" data-pa="${p.id}">אישור</button><button class="btn ghost sm" type="button" data-pc="${p.id}">דחייה</button>`}</span></div>`}).join("")}
+  el.innerHTML=S.props.map(p=>{const b=S.apts.find(x=>x.id===p.aptId),t=esc((p.apt||b||{}).title||""),d=p.apt?diffs(b||{},p.apt):[],n=NO[p.apt===null?2:p.isNew?1:0];
+    return `<div class="pitem" style="--ph:${hue(p.uid)}"><span>${S.ro?`<b>ממתין לאישור</b> — ${n}`:`<b>${esc(p.by)}</b> מציע/ה ${n}`}: <b>${t}</b></span><span class="pact">${S.ro?`<button class="btn ghost sm" type="button" data-pc="${p.id}">ביטול</button>`:`<button class="btn primary sm" type="button" data-pa="${p.id}">אישור</button><button class="btn ghost sm" type="button" data-pc="${p.id}">דחייה</button>`}</span>${d.length?`<ul class="pdiff">${d.map(([l,o,n])=>`<li><b>${l}</b>: ${o!=="—"?`<s>${esc(o)}</s> ← `:""}${esc(n)}</li>`).join("")}</ul>`:""}</div>`}).join("")}
 
 // @S:filters
 function visible(){
