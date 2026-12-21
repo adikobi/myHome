@@ -8,8 +8,8 @@
 <title>הבית הבא שלי</title>
 <meta name="description" content="מעקב, השוואה ודירוג דירות לקנייה, עם תגיות אימוג'י ומחיר למ״ר מחושב.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1310" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f11" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
 <a class="skip" href="#main">דלג לתוכן</a>
@@ -101,30 +102,59 @@
 <!-- @S:dialog-apartment -->
 <dialog id="dlg" aria-labelledby="dtitle"><form id="aform" method="dialog" novalidate>
   <header><div><p class="eyebrow">פרטי נכס</p><h2 id="dtitle">דירה חדשה</h2></div><button type="button" class="x" data-close aria-label="סגירה">✕</button></header>
-  <div class="grid2">
-    <label class="full">כתובת / שם<input name="title" required autocomplete="off" enterkeyhint="next" placeholder="לדוגמה: הרצל 12"></label>
-    <label class="full">שכונה<input name="hood" autocomplete="off" enterkeyhint="next"></label>
-    <label class="full">סטטוס<select name="status"></select></label>
-    <label class="full">קישור למודעה<input name="link" type="url" dir="ltr" inputmode="url" autocapitalize="off" placeholder="https://"></label>
-    <label class="full">קישור לתמונה<input name="image" type="url" dir="ltr" inputmode="url" autocapitalize="off" placeholder="https://"></label>
-    <label>מחיר (₪)<input name="price" type="number" min="0" inputmode="numeric" enterkeyhint="next"></label>
-    <label>שטח בנוי (מ״ר)<input name="built" type="number" min="0" inputmode="decimal" enterkeyhint="next"></label>
-    <label>שטח כולל (מ״ר)<input name="total" type="number" min="0" inputmode="decimal" enterkeyhint="next"></label>
-    <label>חדרים<input name="rooms" type="number" min="0" step="0.5" inputmode="decimal" enterkeyhint="next"></label>
-    <label>קומה<input name="floor" type="number" inputmode="numeric" enterkeyhint="next"></label>
+
+  <div class="ed-id">
+    <label class="ed-title">כתובת / שם<input name="title" required autocomplete="off" enterkeyhint="next" placeholder="לדוגמה: הרצל 12"></label>
+    <label>שכונה<input name="hood" autocomplete="off" enterkeyhint="next"></label>
+    <label>סטטוס<select name="status"></select></label>
   </div>
-  <p class="ppsqm-live" id="live" aria-live="polite"></p>
-  <fieldset><legend>דירוג</legend><div id="stars" class="stars"></div></fieldset>
-  <fieldset><legend>תגיות</legend><div id="formtags" class="chips"></div></fieldset>
-  <label>הערות<textarea name="notes" rows="10" style="min-height:240px"></textarea></label>
-  <fieldset><legend>משימות <span id="todocount" class="cnt"></span></legend>
-    <div class="todos"><ul id="todolist" class="todolist"></ul>
-      <div class="todo-add"><input id="todonew" autocomplete="off" enterkeyhint="done" placeholder="＋ משימה חדשה, למשל: לתאם ביקור" aria-label="משימה חדשה"><button type="button" class="btn ghost sm" id="todoadd">הוספה</button></div>
+
+  <div class="ed-money">
+    <label class="ed-price">מחיר (₪)<input name="price" type="number" min="0" inputmode="numeric" enterkeyhint="next" placeholder="0"></label>
+    <label>שטח בנוי (מ״ר)<input name="built" type="number" min="0" inputmode="decimal" enterkeyhint="next" placeholder="0"></label>
+    <p class="ppsqm-live" id="live" aria-live="polite"></p>
+  </div>
+
+<div class="prop full" role="group" aria-labelledby="proptitle">
+  <h3 id="proptitle">הנכס</h3>
+  <div class="tiles">
+    <label>חדרים<input name="rooms" type="number" min="0" step="0.5" inputmode="decimal" enterkeyhint="next" placeholder="—"></label>
+    <label>קומה<input name="floor" type="number" inputmode="numeric" enterkeyhint="next" placeholder="—"></label>
+    <label>שטח כולל<input name="total" type="number" min="0" inputmode="decimal" enterkeyhint="next" placeholder="—"></label>
+  </div>
+</div>
+
+  <section class="ed-row"><h3>התרשמות</h3>
+    <div class="ed-stack">
+      <fieldset><legend>דירוג</legend><div id="stars" class="stars"></div></fieldset>
+      <fieldset><legend>תגיות</legend><div id="formtags" class="chips"></div></fieldset>
     </div>
-  </fieldset>
+  </section>
+
+  <section class="ed-row ed-wide"><h3>מעקב</h3>
+    <div class="ed-stack">
+      <div class="ed-notes">
+        <div class="ed-notehead"><span>הערות</span><button type="button" class="ed-date" onclick="const t=this.form.notes,v=t.value.trimEnd();t.value=(v?v+'\n\n':'')+new Date().toLocaleDateString('he-IL')+' · ';t.focus();t.setSelectionRange(t.value.length,t.value.length)">＋ תאריך היום</button></div>
+        <textarea name="notes" rows="14" aria-label="הערות"></textarea>
+      </div>
+      <fieldset><legend>משימות <span id="todocount" class="cnt"></span></legend>
+        <div class="todos"><ul id="todolist" class="todolist"></ul>
+          <div class="todo-add"><input id="todonew" autocomplete="off" enterkeyhint="done" placeholder="＋ משימה חדשה, למשל: לתאם ביקור" aria-label="משימה חדשה"><button type="button" class="btn ghost sm" id="todoadd">הוספה</button></div>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="ed-row"><h3>קישורים</h3>
+    <div class="ed-stack">
+      <label>קישור למודעה<input name="link" type="url" dir="ltr" inputmode="url" autocapitalize="off" placeholder="https://"></label>
+      <label>קישור לתמונה<input name="image" type="url" dir="ltr" inputmode="url" autocapitalize="off" placeholder="https://"></label>
+    </div>
+  </section>
+
   <footer><button type="button" class="btn danger" id="del">מחיקה</button><span class="sp"></span><button type="button" class="btn ghost" data-close>ביטול</button><button class="btn primary" id="save">שמירה</button></footer>
 </form></dialog>
-
+  
 <!-- @S:dialog-tags -->
 <dialog id="tdlg" aria-labelledby="ttitle"><div class="tform">
   <header><div><p class="eyebrow">התאמה אישית</p><h2 id="ttitle">ניהול תגיות</h2></div><button type="button" class="x" data-close aria-label="סגירה">✕</button></header>
@@ -161,6 +191,11 @@
   </form>
   <footer><span class="sp"></span><button class="btn primary" type="button" data-close>סיום</button></footer>
 </div></dialog>
+<dialog id="cdlg" role="alertdialog" aria-labelledby="ctitle" aria-describedby="cbody"><form method="dialog">
+  <h2 id="ctitle"></h2><p id="cbody"></p>
+  <div><button class="btn" id="cno" value="no" autofocus></button><button class="btn" id="cyes" value="yes"></button></div>
+</form></dialog>
 <div id="toast" popover="manual" role="status" aria-live="polite"></div>
 <script type="module" src="js/app.js"></script>
+<script src="js/ui.js" defer></script>
 </body></html>

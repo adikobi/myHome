@@ -1,0 +1,133 @@
+/* App theme: white paper, black ink, ruled ledger. Load after styles.css */
+:root{--bg:#fff;--card:#fff;--ink:#0b0b0c;--muted:#62626a;--line:#e6e6e9;--soft:#f4f4f5;--acc:#0b0b0c;--acc-ink:#fff;--brass:#0b0b0c;--star:#0b0b0c;--good:#f4f4f5;--danger:#c9251b;--seg-thumb:#fff;--r:12px;--r-lg:18px;--fill:#f4f4f5;--fill-2:#e9e9ec;--sh:0 1px 2px #0000001a;--sh-up:0 16px 36px -18px #0000004d;
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2362626a' stroke-width='1.8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root{--bg:#0f0f11;--card:#16161a;--ink:#f5f5f6;--muted:#a1a1a9;--line:#29292e;--soft:#1c1c21;--acc:#f5f5f6;--acc-ink:#0b0b0c;--brass:#f5f5f6;--star:#f5f5f6;--good:#1c1c21;--danger:#ff7a70;--seg-thumb:#35353c;--fill:#1c1c21;--fill-2:#27272d}}
+
+/* shared controls */
+.eyebrow{color:var(--muted);letter-spacing:0;font-size:.85rem}
+:is(input,select,textarea):focus,select:open{box-shadow:none;border-color:var(--ink)}
+:focus-visible{outline-color:var(--ink)}
+.btn,.seg,.fab{border-radius:12px}
+.seg button{border-radius:10px}
+.st[data-st="1"]::before{background:#2f6fde}.st[data-st="2"]::before{background:#23875a}.st[data-st="3"]::before{background:#8a55c8}
+
+/* main screen */
+.top{background:color-mix(in srgb,var(--bg) 92%,transparent)}
+.h-display{letter-spacing:-.03em}
+.kpis{border-block:2px solid var(--ink)}
+.kpi b{font-weight:900}
+.pp{background:none;padding:0;color:var(--muted)}
+.price{font-weight:900;letter-spacing:-.02em}
+.stars{font-size:1.05rem}
+td.win{color:var(--ink);font-weight:900}
+
+/* one tag component: filter bar and editor */
+.chip{min-height:44px;border-radius:12px;background:var(--soft);border:0;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.chip.clear{background:none;border:0;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+#tagfilter{padding-block:12px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.chip i{font-style:normal}.chip b{font-weight:inherit}
+
+/* all dialogs */
+dialog{border:0;border-radius:20px;background:var(--bg)}
+dialog header{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:2px}
+dialog header .eyebrow{display:none}
+dialog h2{font-weight:900;font-size:1.4rem}
+dialog footer{border-top:1px solid var(--line)}
+dialog footer .btn.primary{min-height:52px;font-weight:800}
+@media(max-width:640px){dialog{border-radius:20px 20px 0 0}}
+
+/* tag manager and other small dialogs */
+#tagrows{display:grid}
+.trow{margin:0;padding:8px 0;border-bottom:1px solid var(--line);grid-template-columns:52px 1fr 44px;align-items:center}
+.trow input{background:transparent;font-weight:500}
+.trow input:first-child{background:var(--soft);padding:0;height:52px}
+.trow .btn.danger{background:none;color:var(--muted)}
+#tagadd{min-height:52px;border:1.5px dashed var(--muted);background:none;color:var(--ink)}
+.tform footer .btn.primary{flex:1}
+.tform footer .sp{display:none}
+
+/* apartment editor */
+#dlg{--r:12px}
+@media(min-width:641px){#dlg{width:min(680px,calc(100vw - 32px))}}
+#dlg #aform{display:block;padding:0}
+#dlg header{margin:0;padding-inline:24px}
+#dlg .ed-id{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 24px}
+#dlg .ed-title{grid-column:1/-1;font-size:0}
+#dlg .ed-title input{font-size:1.8rem;font-weight:900;background:none;border:0;border-radius:0;padding:0;border-bottom:2px solid transparent}
+#dlg .ed-title input:focus{border-bottom-color:var(--ink)}
+/* price and built area: one line on every screen, ruled like the KPI strip */
+#dlg .ed-money{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin:0 24px;padding:14px 0;border-block:2px solid var(--ink)}
+#dlg .ed-money label{justify-content:flex-end;gap:2px;min-width:0}
+#dlg .ed-money label+label{border-inline-start:1px solid var(--line);padding-inline-start:16px}
+#dlg .ed-money input{background:none;border:0;border-radius:0;padding:0;font-size:clamp(1.75rem,8vw,2.8rem);font-weight:900;letter-spacing:-.02em;text-align:right;direction:ltr}
+#dlg .ed-money input:focus{background:var(--soft)}
+#dlg #live{display:block;grid-column:1/-1;margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--line);border-radius:0;background:none;justify-self:stretch;color:var(--ink);font:800 1.05rem var(--sans)}
+#dlg #live:empty::after{content:"מחיר למ״ר בנוי: —";color:var(--muted)}
+#dlg .ed-row{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;margin:0 24px;padding:24px 0;border-bottom:1px solid var(--line)}
+#dlg .ed-row:last-of-type{border:0}
+#dlg .ed-row.ed-wide{grid-template-columns:minmax(0,1fr)}
+#dlg .ed-row h3{margin:0;font-size:1.15rem;font-weight:900}
+#dlg .ed-stack{display:grid;gap:22px}
+#dlg legend{margin-bottom:10px}
+#dlg .ed-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:var(--r)}
+#dlg .ed-facts label{align-items:center;gap:0;padding-top:10px}
+#dlg .ed-facts input{background:none;border:0;padding:0;text-align:center;font-size:1.6rem;font-weight:900}
+#dlg .ed-facts label:focus-within{background:var(--fill-2);border-radius:var(--r)}
+#dlg .ed-notehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:800}
+#dlg .ed-date{min-height:44px;border:0;border-radius:12px;padding:0 14px;background:var(--soft);color:var(--ink);font:700 .9rem var(--sans);cursor:pointer}
+#dlg textarea{min-height:max(380px,55dvh);field-sizing:content;line-height:1.8;padding:16px}
+#dlg footer{margin:0;padding-inline:16px;background:var(--bg)}
+#dlg footer .sp{display:none}
+#dlg footer .btn.danger{background:none}
+#dlg footer .btn.primary{flex:1}
+#dlg form.ro .ed-date{display:none}
+@media(max-width:640px){
+  #dlg header,#dlg .ed-id{padding-inline:16px}
+  #dlg .ed-money{margin-inline:16px}
+  #dlg .ed-row{grid-template-columns:minmax(0,1fr);margin-inline:16px}
+}
+
+/* editor: no title bar, close button only */
+#dlg header{border:0;justify-content:flex-end;background:none;padding-block:12px 0;margin-bottom:0;pointer-events:none}
+#dlg header>div{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#dlg header .x{pointer-events:auto;margin:0;width:36px;height:36px}
+#dlg .ed-id{padding-top:8px}
+@media(max-width:640px){#dlg header{padding-top:22px;pointer-events:auto}}
+
+/* notes: height follows the text */
+#dlg textarea{min-height:120px;padding-bottom:48px;resize:none;overflow:hidden}
+
+/* "תאריך היום" as a text link */
+#dlg .ed-date{padding:0;background:none;text-decoration:underline;text-underline-offset:4px}
+
+/* accent color: stars, price per m², listing link */
+:root{--accent:var(--ink)}
+.stars .on,button.star.on,.pp,#dlg #live:not(:empty),.cb .lnk,td a{color:var(--accent)}
+#accentbtn{display:inline-flex;flex-direction:row;align-items:center;gap:8px;flex:none;min-height:44px;padding:0 12px;border-radius:12px;background:var(--soft);color:var(--ink);font:600 .92rem var(--ui);cursor:pointer}
+#accent{width:22px;height:22px;min-height:22px;flex:none;padding:0;border:0;background:none;cursor:pointer}
+#accent::-webkit-color-swatch-wrapper{padding:0}
+#accent::-webkit-color-swatch{border:0;border-radius:50%}
+#accent::-moz-color-swatch{border:0;border-radius:50%}
+
+/* "הנכס": #aform has no side padding, so each section sets its own inset */
+#dlg #aform>.prop{margin-block:0!important;margin-inline:24px!important;padding-block:20px!important;border-bottom:1px solid var(--line)}
+@media(max-width:640px){#dlg #aform>.prop{margin-inline:16px!important}}
+
+/* confirm dialog */
+#cdlg{width:min(400px,calc(100vw - 32px));border-top:6px solid var(--danger);border-radius:8px}
+#cdlg form{padding:22px 22px calc(18px + var(--safe-b));gap:8px}
+#cdlg h2{font-size:1.5rem;line-height:1.2}
+#cdlg p{margin:0;color:var(--muted);overflow-wrap:anywhere}
+#cdlg div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+#cdlg .btn{min-height:52px;padding:0 10px;white-space:normal}
+#cdlg #cyes{background:var(--danger);color:var(--bg);font-weight:800}
+@media(max-width:640px){#cdlg{width:100%}}
+
+/* editor tag pills: equal columns that stretch to fill; the last row stays on the same grid */
+#formtags{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));grid-auto-rows:1fr;gap:8px}
+#formtags .chip{min-width:0;min-height:48px;justify-content:center;padding:6px 8px;text-align:center;white-space:normal;overflow-wrap:anywhere;font-size:.875rem;line-height:1.2}
+/* "התרשמות": heading on its own line, rating and tags below it */
+#dlg .ed-row:has(#stars){grid-template-columns:minmax(0,1fr)}
+/* editor rating: stars aligned to the right */
+#dlg #stars{justify-content:flex-end}
