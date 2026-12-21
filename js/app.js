@@ -60,7 +60,7 @@ $("#gbtn").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>$
 $("#authtoggle").onclick=()=>{signup=!signup;$("#forgot").hidden=signup;$("#authsubmit").textContent=signup?"הרשמה":"כניסה";$("#authtoggle").textContent=signup?"יש לי חשבון, כניסה":"אין לי חשבון, הרשמה";$("#pass").autocomplete=signup?"new-password":"current-password"};
 $("#authform").onsubmit=async e=>{e.preventDefault();const em=$("#email").value.trim(),pw=$("#pass").value,b=$("#authsubmit");$("#autherr").textContent="";b.disabled=true;
   try{await (signup?createUserWithEmailAndPassword:signInWithEmailAndPassword)(auth,em,pw)}catch(x){$("#autherr").textContent=AERR[x.code]??"שגיאה, נסו שוב"}finally{b.disabled=false}};
-$("#logout").onclick=()=>S.ro?(S.cu?signOut(auth):(S.authing=true,viewerAuth())):signOut(auth);
+$("#logout").onclick=async()=>{if(S.ro&&!S.cu){S.authing=true;return viewerAuth()}if(await ask("לצאת מהחשבון?","תצטרכו להתחבר שוב כדי לערוך.","יציאה"))signOut(auth)};
 onAuthStateChanged(auth,u=>{if(S.ro){S.cu=u;return viewerAuth()}S.user=u;S.pu?.();S.pu=null;S.pt=null;S.props=[];S.share=null;S.unsub.forEach(f=>f());S.unsub=[];S.loaded=false;S.stagger=true;
   $("#boot").hidden=true;
   $("#auth").hidden=!!u;$("#dash").hidden=!u;$("#userbox").hidden=!u;
@@ -163,6 +163,16 @@ function render(){
   if($("#tdlg").open&&!$("#tdlg").contains(document.activeElement))drawTagRows();
 }
 
+// @S:confirm  (one warning dialog for every destructive or discarding action)
+function ask(title,body,ok,no="ביטול"){const d=$("#cdlg");if(d.open)return Promise.resolve(false);
+  $("#ctitle").textContent=title;$("#cbody").textContent=body;$("#cyes").textContent=ok;$("#cno").textContent=no;d.returnValue="";d.showModal();
+  return new Promise(r=>d.addEventListener("close",()=>r(d.returnValue==="yes"),{once:true}))}
+let base="";
+const snap=()=>JSON.stringify([["title","hood","status","link","image","price","built","total","rooms","floor","notes"].map(k=>F()[k].value),S.rating,[...S.ftags].sort(),S.todos.map(t=>[t.text,!!t.done]),$("#todonew").value.trim()]);
+const dirty=()=>$("#dlg").open&&!lock()&&snap()!==base;
+async function requestClose(d){if(d.id==="dlg"&&dirty()&&!await ask("לצאת בלי לשמור?","השינויים שעשיתם בדירה יאבדו.","יציאה בלי שמירה","המשך עריכה"))return;closeDlg(d)}
+addEventListener("beforeunload",e=>{if(dirty())e.preventDefault()});
+
 // @S:dialogs  (animated close, swipe-down sheet on phones)
 function closeDlg(d){
   if(!d.open||d.classList.contains("closing"))return;
@@ -176,10 +186,10 @@ function sheet(d){
   h.addEventListener("pointerdown",e=>{if(!mob()||e.target.closest("button"))return;on=true;y0=e.clientY;t0=e.timeStamp;dy=0;h.setPointerCapture(e.pointerId);d.style.transition="none"});
   h.addEventListener("pointermove",e=>{if(!on)return;const r=e.clientY-y0;dy=r>0?r:r/8;d.style.transform=`translateY(${dy}px)`});
   const end=e=>{if(!on)return;on=false;const v=dy/Math.max(1,e.timeStamp-t0);
-    if(dy>110||(v>.11&&dy>24))closeDlg(d);else{d.style.transition="transform 300ms var(--ease-drawer)";d.style.transform=""}};
+    const out=dy>110||(v>.11&&dy>24);if(!out||(d.id==="dlg"&&dirty())){d.style.transition="transform 300ms var(--ease-drawer)";d.style.transform=""}if(out)requestClose(d)};
   h.addEventListener("pointerup",end);h.addEventListener("pointercancel",end);
 }
-["#dlg","#tdlg","#sdlg","#adlg"].forEach(s=>{const d=$(s);sheet(d);d.addEventListener("cancel",e=>{e.preventDefault();closeDlg(d)})});
+["#dlg","#tdlg","#sdlg","#adlg"].forEach(s=>{const d=$(s);sheet(d);d.addEventListener("cancel",e=>{e.preventDefault();requestClose(d)})});
 ["#tdlg","#sdlg","#adlg"].forEach(s=>$(s).addEventListener("click",e=>{if(e.target===e.currentTarget)closeDlg(e.currentTarget)}));
 
 // @S:form
@@ -201,14 +211,14 @@ function openForm(id){
   const L=lock();$("#dtitle").textContent=L?"פרטי דירה":S.collab?"הצעת שינוי":id?"עריכת דירה":"דירה חדשה";$("#del").hidden=!id||L;$("#save").textContent=S.collab?"שליחה לאישור":"שמירה";
   drawStars();drawFormTags();drawTodos();liveP();
   f.classList.toggle("ro",L);$("#todolist").closest("fieldset").hidden=L&&!S.todos.length;$("#aform footer [data-close]").textContent=L?"סגירה":"ביטול";
-  [...f.elements].forEach(el=>{if(!el.hasAttribute("data-close"))el.disabled=L});$("#dlg").showModal();$("#dlg").scrollTop=0;
+  [...f.elements].forEach(el=>{if(!el.hasAttribute("data-close"))el.disabled=L});$("#dlg").showModal();$("#dlg").scrollTop=0;base=snap();
 }
 F().onsubmit=e=>{e.preventDefault();if(lock())return;const f=F();
   if(!f.title.value.trim()){f.title.focus();return toast("חסרה כתובת או שם")}
   const b=list().find(x=>x.id===S.editing)||{};(S.collab?propose:saveApt)({id:S.editing||uid(),created:b.created||Date.now(),order:b.id?ord(b):nextOrder(),title:f.title.value.trim(),hood:f.hood.value.trim(),status:f.status.value,link:f.link.value.trim(),image:f.image.value.trim(),
     price:num(f.price.value),built:num(f.built.value),total:num(f.total.value),rooms:num(f.rooms.value),floor:num(f.floor.value),rating:S.rating,tags:[...S.ftags],notes:f.notes.value.trim(),todos:collectTodos()});
   closeDlg($("#dlg"))};
-$("#del").onclick=()=>{const a=S.apts.find(x=>x.id===S.editing)||(S.collab&&list().find(x=>x.id===S.editing));if(!a)return;if(S.collab){propose(a,1);return closeDlg($("#dlg"))}delApt(a.id);closeDlg($("#dlg"));toast("הדירה נמחקה",{label:"ביטול",fn:()=>saveApt(a)})};
+$("#del").onclick=async()=>{const a=S.apts.find(x=>x.id===S.editing)||(S.collab&&list().find(x=>x.id===S.editing));if(!a)return;if(!await ask(S.collab?"להציע מחיקה?":"למחוק את הדירה?",`״${a.title}״ `+(S.collab?"תימחק אם הבעלים יאשרו.":"תוסר מהרשימה, כולל ההערות והמשימות."),S.collab?"שליחה לאישור":"מחיקת הדירה"))return;if(S.collab){propose(a,1);return closeDlg($("#dlg"))}delApt(a.id);closeDlg($("#dlg"));toast("הדירה נמחקה",{label:"ביטול",fn:()=>saveApt(a)})};
 F().addEventListener("input",liveP);
 
 // @S:todos  (checklist inside the apartment dialog; saved as apartment.todos [{id,text,done}])
@@ -217,7 +227,7 @@ $("#todonew").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();addTodo()}};
 $("#todolist").onkeydown=e=>{if(e.key==="Enter"&&e.target.classList.contains("ttext")){e.preventDefault();$("#todonew").focus()}};
 $("#todolist").addEventListener("input",e=>{if(!e.target.classList.contains("ttext"))return;const r=e.target.closest("[data-tid]"),t=S.todos.find(x=>x.id===r.dataset.tid);if(t)t.text=e.target.value});
 $("#todolist").addEventListener("change",e=>{if(!e.target.classList.contains("tchk"))return;const r=e.target.closest("[data-tid]"),t=S.todos.find(x=>x.id===r.dataset.tid);if(!t)return;t.done=e.target.checked;r.classList.toggle("done",t.done);todoCount()});
-$("#todolist").addEventListener("click",e=>{const b=e.target.closest("[data-td]");if(!b)return;const id=b.closest("[data-tid]").dataset.tid;S.todos=S.todos.filter(x=>x.id!==id);drawTodos();$("#todonew").focus()});
+$("#todolist").addEventListener("click",async e=>{const b=e.target.closest("[data-td]");if(!b)return;const id=b.closest("[data-tid]").dataset.tid,t=S.todos.find(x=>x.id===id);if(t?.text.trim()&&!await ask("למחוק את המשימה?",t.text,"מחיקה"))return;S.todos=S.todos.filter(x=>x.id!==id);drawTodos();$("#todonew").focus()});
 
 // @S:share  (read-only link: owner mirrors data to shares/{token}; viewers open ?share=TOKEN without signing in)
 const genToken=()=>{const b=new Uint8Array(18);crypto.getRandomValues(b);return btoa(String.fromCharCode(...b)).replace(/\+/g,"-").replace(/\//g,"_")};
@@ -236,8 +246,8 @@ async function disableShare(){const t=S.share;if(!t)return true;
   catch{toast("ביטול השיתוף נכשל");return false}}
 $("#sharebtn").onclick=()=>{drawShare();$("#sdlg").showModal()};
 $("#sstart").onclick=enableShare;
-$("#sstop").onclick=()=>{if(confirm("לבטל את השיתוף? הקישור הנוכחי יפסיק לעבוד."))disableShare()};
-$("#snew").onclick=async()=>{if(!confirm("ליצור קישור חדש? הקישור הקודם יפסיק לעבוד."))return;if(await disableShare())enableShare()};
+$("#sstop").onclick=async()=>{if(await ask("לבטל את השיתוף?","הקישור הנוכחי יפסיק לעבוד.","ביטול השיתוף","השארת הקישור"))disableShare()};
+$("#snew").onclick=async()=>{if(!await ask("ליצור קישור חדש?","הקישור הקודם יפסיק לעבוד.","יצירת קישור חדש"))return;if(await disableShare())enableShare()};
 $("#surl").onclick=e=>e.target.select();
 $("#snative").hidden=!navigator.share;
 $("#snative").onclick=()=>navigator.share({title:"הבית הבא שלי",url:shareUrl()}).catch(()=>{});
@@ -280,8 +290,8 @@ $("#tagmgr").onclick=()=>{drawTagRows();$("#tdlg").showModal()};
 $("#tagadd").onclick=()=>{S.tags=[...S.tags,{id:uid(),emoji:"⭐",label:"תגית חדשה"}];saveTags();drawTagRows();const r=$("#tagrows").lastElementChild.querySelectorAll("input")[1];r.focus();r.select();r.scrollIntoView({block:"nearest"})};
 $("#tagrows").addEventListener("change",e=>{const id=e.target.closest(".trow").dataset.id,k=e.target.dataset.k;S.tags=S.tags.map(t=>t.id===id?{...t,[k]:e.target.value.trim()||t[k]}:t);saveTags()});
 $("#tagrows").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("input"))e.target.blur()});
-$("#tagrows").addEventListener("click",e=>{if(!e.target.closest("[data-deltag]"))return;const id=e.target.closest(".trow").dataset.id;
-  if(!confirm("למחוק את התגית? היא תוסר מכל הדירות."))return;
+$("#tagrows").addEventListener("click",async e=>{if(!e.target.closest("[data-deltag]"))return;const id=e.target.closest(".trow").dataset.id;
+  if(!await ask("למחוק את התגית?","היא תוסר מכל הדירות.","מחיקת התגית"))return;
   S.tags=S.tags.filter(t=>t.id!==id);S.filter.delete(id);S.apts.forEach(a=>{if((a.tags||[]).includes(id))saveApt({...a,tags:a.tags.filter(x=>x!==id)})});saveTags();drawTagRows()});
 
 // @S:events
@@ -296,9 +306,12 @@ $("#formtags").onclick=e=>{const b=e.target.closest("[data-ft]");if(!b)return;S.
 $("#stars").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;const v=+b.dataset.s;S.rating=S.rating===v?0:v;drawStars()};
 const open=e=>{if(e.target.closest("a,button"))return;const r=e.target.closest("[data-id]");if(r)openForm(r.dataset.id)};
 $("#list").onclick=open;$("#list").onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset.id){e.preventDefault();open(e)}};
-document.addEventListener("click",e=>{
-  const c=e.target.closest("[data-close]");if(c)return closeDlg(c.closest("dialog"));
-  const pa=e.target.closest("[data-pa],[data-pc]");if(pa)return decide(pa.dataset.pa||pa.dataset.pc,!!pa.dataset.pa);
+document.addEventListener("click",async e=>{
+  const c=e.target.closest("[data-close]");if(c)return requestClose(c.closest("dialog"));
+  const pa=e.target.closest("[data-pa],[data-pc]");if(pa){const ok=!!pa.dataset.pa,id=pa.dataset.pa||pa.dataset.pc,del=S.props.find(x=>x.id===id)?.apt===null;
+    if(!ok&&!await ask(S.ro?"לבטל את ההצעה?":"לדחות את ההצעה?","ההצעה תוסר ולא ניתן יהיה לשחזר אותה.",S.ro?"ביטול ההצעה":"דחייה","חזרה"))return;
+    if(ok&&del&&!await ask("לאשר מחיקה?","הדירה תוסר מהרשימה.","מחיקת הדירה"))return;
+    return decide(id,ok)}
   if(e.target.closest("[data-clear]")){S.q="";S.status="";S.filter.clear();$("#q").value="";render()}
   else if(e.target.closest("[data-add]"))openForm();
 });
