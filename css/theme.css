@@ -102,7 +102,7 @@ dialog footer .btn.primary{min-height:52px;font-weight:800}
 #dlg .ed-date{padding:0;background:none;text-decoration:underline;text-underline-offset:4px}
 
 /* accent color: stars, price per m², listing link */
-:root{--accent:#3157d5}
+:root{--accent:#ffffff}
 .stars .on,button.star.on,.pp,#dlg #live:not(:empty),.cb .lnk,td a{color:var(--accent)}
 #accentbtn{display:inline-flex;flex-direction:row;align-items:center;gap:8px;flex:none;min-height:44px;padding:0 12px;border-radius:12px;background:var(--soft);color:var(--ink);font:600 .92rem var(--ui);cursor:pointer}
 #accent{width:22px;height:22px;min-height:22px;flex:none;padding:0;border:0;background:none;cursor:pointer}
