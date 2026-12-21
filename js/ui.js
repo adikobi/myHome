@@ -14,6 +14,5 @@ let saved;try{saved=localStorage.getItem("accent")}catch{}
 pick.value=saved||"#3157d5";
 if(saved)paint(saved);
 pick.addEventListener("input",()=>{paint(pick.value);try{localStorage.setItem("accent",pick.value)}catch{}});
-const wrap=document.createElement("label");wrap.id="accentbtn";wrap.append(pick,"צבע");
-document.querySelector("#userbox").prepend(wrap);
+document.querySelector("#userbox").prepend(pick);
 })();
