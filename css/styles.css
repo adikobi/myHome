@@ -356,9 +356,3 @@ tr.pend td{background:hsl(var(--ph,30) 70% 50%/.16)}
 .prop .tiles input{min-height:44px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;text-align:center;font:900 2rem/1.1 var(--serif);font-variant-numeric:tabular-nums}
 @media(max-width:380px){.prop{flex-direction:column;gap:8px}.prop .tiles{flex:none;width:100%}.prop h3{padding:0}}
 
-/* @S:property-tiles-fit  (!important: theme.css loads after this file) */
-#aform>.prop{box-sizing:border-box!important;width:auto!important;min-width:0!important;max-width:100%!important;margin-inline:0!important;padding-inline:0!important;justify-self:stretch!important;position:static!important;transform:none!important;grid-column:1/-1!important}
-#aform .prop .tiles{flex:1 1 0!important;width:auto!important;min-width:0!important;margin-inline:0!important}
-#aform .prop .tiles label,#aform .prop .tiles input{min-width:0!important}
-#aform .prop .tiles input{width:100%!important}
-@media(max-width:380px){#aform .prop .tiles{flex:none!important;width:100%!important}}
