@@ -185,7 +185,7 @@ function sheet(d){
 // @S:form
 const F=()=>$("#aform");
 function drawStars(){$("#stars").innerHTML=[1,2,3,4,5].map(i=>`<button type="button" class="star ${i<=S.rating?"on":""}" data-s="${i}" aria-label="${i} כוכבים">★</button>`).join("")}
-function drawFormTags(){$("#formtags").innerHTML=S.tags.map(t=>`<button type="button" class="chip" data-ft="${t.id}" aria-pressed="${S.ftags.has(t.id)}">${esc(t.emoji)} ${esc(t.label)}</button>`).join("")}
+function drawFormTags(){$("#formtags").innerHTML=S.tags.map(t=>`<button type="button" class="chip" data-ft="${t.id}" aria-pressed="${S.ftags.has(t.id)}"><i>${esc(t.emoji)}</i><b>${esc(t.label)}</b></button>`).join("")}
 function drawTodos(){const n=S.todos.length;
   $("#todolist").innerHTML=S.todos.map(t=>`<li class="todo ${t.done?"done":""}" data-tid="${t.id}"><input type="checkbox" class="tchk" ${t.done?"checked":""} aria-label="סימון משימה כבוצעה"><input class="ttext" value="${esc(t.text)}" autocomplete="off" enterkeyhint="next" aria-label="משימה"><button type="button" class="x" data-td aria-label="מחיקת משימה">✕</button></li>`).join("");
   todoCount()}
