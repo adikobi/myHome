@@ -123,3 +123,7 @@ dialog footer .btn.primary{min-height:52px;font-weight:800}
 #cdlg .btn{min-height:52px;padding:0 10px;white-space:normal}
 #cdlg #cyes{background:var(--danger);color:var(--bg);font-weight:800}
 @media(max-width:640px){#cdlg{width:100%}}
+
+/* editor tag pills: equal columns that stretch to fill; the last row stays on the same grid */
+#formtags{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));grid-auto-rows:1fr;gap:8px}
+#formtags .chip{min-width:0;min-height:48px;justify-content:center;padding:6px 8px;text-align:center;white-space:normal;overflow-wrap:anywhere;font-size:.875rem;line-height:1.2}
