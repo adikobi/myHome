@@ -87,3 +87,24 @@ dialog footer .btn.primary{min-height:52px;font-weight:800}
   #dlg .ed-money{margin-inline:16px}
   #dlg .ed-row{grid-template-columns:minmax(0,1fr);margin-inline:16px}
 }
+
+/* editor: no title bar, close button only */
+#dlg header{border:0;justify-content:flex-end;background:none;padding-block:12px 0;margin-bottom:0;pointer-events:none}
+#dlg header>div{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#dlg header .x{pointer-events:auto;margin:0;width:36px;height:36px}
+#dlg .ed-id{padding-top:8px}
+@media(max-width:640px){#dlg header{padding-top:22px;pointer-events:auto}}
+
+/* notes: height follows the text */
+#dlg textarea{min-height:120px;padding-bottom:48px;resize:none;overflow:hidden}
+
+/* "תאריך היום" as a text link */
+#dlg .ed-date{padding:0;background:none;text-decoration:underline;text-underline-offset:4px}
+
+/* accent color: stars, price per m², listing link */
+:root{--accent:#3157d5}
+.stars .on,button.star.on,.pp,#dlg #live:not(:empty),.cb .lnk,td a{color:var(--accent)}
+#accent{width:44px;height:44px;min-height:44px;flex:none;padding:10px;border:0;background:none;cursor:pointer}
+#accent::-webkit-color-swatch-wrapper{padding:0}
+#accent::-webkit-color-swatch{border:0;border-radius:50%}
+#accent::-moz-color-swatch{border:0;border-radius:50%}
