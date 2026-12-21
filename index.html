@@ -101,27 +101,52 @@
 <!-- @S:dialog-apartment -->
 <dialog id="dlg" aria-labelledby="dtitle"><form id="aform" method="dialog" novalidate>
   <header><div><p class="eyebrow">פרטי נכס</p><h2 id="dtitle">דירה חדשה</h2></div><button type="button" class="x" data-close aria-label="סגירה">✕</button></header>
-  <div class="grid2">
-    <label class="full">כתובת / שם<input name="title" required autocomplete="off" enterkeyhint="next" placeholder="לדוגמה: הרצל 12"></label>
-    <label class="full">שכונה<input name="hood" autocomplete="off" enterkeyhint="next"></label>
-    <label class="full">סטטוס<select name="status"></select></label>
-    <label class="full">קישור למודעה<input name="link" type="url" dir="ltr" inputmode="url" autocapitalize="off" placeholder="https://"></label>
-    <label class="full">קישור לתמונה<input name="image" type="url" dir="ltr" inputmode="url" autocapitalize="off" placeholder="https://"></label>
-    <label>מחיר (₪)<input name="price" type="number" min="0" inputmode="numeric" enterkeyhint="next"></label>
-    <label>שטח בנוי (מ״ר)<input name="built" type="number" min="0" inputmode="decimal" enterkeyhint="next"></label>
-    <label>שטח כולל (מ״ר)<input name="total" type="number" min="0" inputmode="decimal" enterkeyhint="next"></label>
-    <label>חדרים<input name="rooms" type="number" min="0" step="0.5" inputmode="decimal" enterkeyhint="next"></label>
-    <label>קומה<input name="floor" type="number" inputmode="numeric" enterkeyhint="next"></label>
+
+  <div class="ed-id">
+    <label class="ed-title">כתובת / שם<input name="title" required autocomplete="off" enterkeyhint="next" placeholder="לדוגמה: הרצל 12"></label>
+    <label>שכונה<input name="hood" autocomplete="off" enterkeyhint="next"></label>
+    <label>סטטוס<select name="status"></select></label>
   </div>
-  <p class="ppsqm-live" id="live" aria-live="polite"></p>
-  <fieldset><legend>דירוג</legend><div id="stars" class="stars"></div></fieldset>
-  <fieldset><legend>תגיות</legend><div id="formtags" class="chips"></div></fieldset>
-  <label>הערות<textarea name="notes" rows="10" style="min-height:240px"></textarea></label>
-  <fieldset><legend>משימות <span id="todocount" class="cnt"></span></legend>
-    <div class="todos"><ul id="todolist" class="todolist"></ul>
-      <div class="todo-add"><input id="todonew" autocomplete="off" enterkeyhint="done" placeholder="＋ משימה חדשה, למשל: לתאם ביקור" aria-label="משימה חדשה"><button type="button" class="btn ghost sm" id="todoadd">הוספה</button></div>
+
+  <div class="ed-money">
+    <label class="ed-price">מחיר (₪)<input name="price" type="number" min="0" inputmode="numeric" enterkeyhint="next" placeholder="0"></label>
+    <label>שטח בנוי (מ״ר)<input name="built" type="number" min="0" inputmode="decimal" enterkeyhint="next" placeholder="0"></label>
+    <p class="ppsqm-live" id="live" aria-live="polite"></p>
+  </div>
+
+  <section class="ed-row"><h3>הנכס</h3>
+    <div class="ed-facts">
+      <label>חדרים<input name="rooms" type="number" min="0" step="0.5" inputmode="decimal" enterkeyhint="next" placeholder="—"></label>
+      <label>קומה<input name="floor" type="number" inputmode="numeric" enterkeyhint="next" placeholder="—"></label>
+      <label>שטח כולל<input name="total" type="number" min="0" inputmode="decimal" enterkeyhint="next" placeholder="—"></label>
     </div>
-  </fieldset>
+  </section>
+
+  <section class="ed-row"><h3>התרשמות</h3>
+    <div class="ed-stack">
+      <fieldset><legend>דירוג</legend><div id="stars" class="stars"></div></fieldset>
+      <fieldset><legend>תגיות</legend><div id="formtags" class="chips"></div></fieldset>
+    </div>
+  </section>
+
+  <section class="ed-row"><h3>מעקב</h3>
+    <div class="ed-stack">
+      <label>הערות<textarea name="notes" rows="5"></textarea></label>
+      <fieldset><legend>משימות <span id="todocount" class="cnt"></span></legend>
+        <div class="todos"><ul id="todolist" class="todolist"></ul>
+          <div class="todo-add"><input id="todonew" autocomplete="off" enterkeyhint="done" placeholder="＋ משימה חדשה, למשל: לתאם ביקור" aria-label="משימה חדשה"><button type="button" class="btn ghost sm" id="todoadd">הוספה</button></div>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="ed-row"><h3>קישורים</h3>
+    <div class="ed-stack">
+      <label>קישור למודעה<input name="link" type="url" dir="ltr" inputmode="url" autocapitalize="off" placeholder="https://"></label>
+      <label>קישור לתמונה<input name="image" type="url" dir="ltr" inputmode="url" autocapitalize="off" placeholder="https://"></label>
+    </div>
+  </section>
+
   <footer><button type="button" class="btn danger" id="del">מחיקה</button><span class="sp"></span><button type="button" class="btn ghost" data-close>ביטול</button><button class="btn primary" id="save">שמירה</button></footer>
 </form></dialog>
 
