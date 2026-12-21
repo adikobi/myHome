@@ -1,0 +1,26 @@
+// Accent color + notes auto-height. Load with <script src="js/ui.js" defer>
+(()=>{
+const root=document.documentElement,dlg=document.querySelector("#dlg"),notes=document.querySelector("#aform textarea[name=notes]");
+const fit=()=>{const y=dlg.scrollTop;notes.style.height="auto";notes.style.height=notes.scrollHeight+2+"px";dlg.scrollTop=y};
+new MutationObserver(()=>dlg.open&&fit()).observe(dlg,{attributes:true,attributeFilter:["open"]});
+notes.addEventListener("input",fit);
+dlg.addEventListener("click",e=>{if(e.target.closest(".ed-date"))fit()});
+addEventListener("resize",()=>dlg.open&&fit());
+
+const paint=c=>{const [r,g,b]=[1,3,5].map(i=>{const v=parseInt(c.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});
+  root.style.setProperty("--accent",c);
+  root.style.setProperty("--on-accent",.2126*r+.7152*g+.0722*b>.18?"#000":"#fff")};
+let saved;try{saved=localStorage.getItem("accent")}catch{}
+if(saved)paint(saved);
+
+if(!new URLSearchParams(location.search).has("lab"))return;
+const lab=document.createElement("div");lab.id="lab";
+const code=document.createElement("b"),pick=document.createElement("input");pick.type="color";pick.setAttribute("aria-label","Custom color");
+const set=c=>{paint(c);pick.value=c;code.textContent=c;try{localStorage.setItem("accent",c)}catch{}};
+["#3157d5","#0f7c8c","#7a4bd0","#c2366b","#d9482b","#1f8a5b"].forEach(c=>{const s=document.createElement("button");s.type="button";s.style.background=c;s.setAttribute("aria-label",c);s.onclick=()=>set(c);lab.append(s)});
+pick.oninput=()=>set(pick.value);lab.append(pick,code);
+// stays usable above the open editor
+const show=()=>{(dlg.open?dlg:document.body).append(lab)};
+new MutationObserver(show).observe(dlg,{attributes:true,attributeFilter:["open"]});
+show();set(saved||"#3157d5");
+})();
