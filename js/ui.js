@@ -11,7 +11,7 @@ const pick=document.createElement("input");
 pick.type="color";pick.id="accent";pick.title="צבע הדגשה";pick.setAttribute("aria-label","צבע הדגשה");
 const paint=c=>document.documentElement.style.setProperty("--accent",c);
 let saved;try{saved=localStorage.getItem("accent")}catch{}
-pick.value=saved||"#3157d5";
+pick.value=saved||"#ffffff";
 if(saved)paint(saved);
 pick.addEventListener("input",()=>{paint(pick.value);try{localStorage.setItem("accent",pick.value)}catch{}});
 document.querySelector("#userbox").prepend(pick);
