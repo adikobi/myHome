@@ -130,9 +130,12 @@
     </div>
   </section>
 
-  <section class="ed-row"><h3>מעקב</h3>
+  <section class="ed-row ed-wide"><h3>מעקב</h3>
     <div class="ed-stack">
-      <label>הערות<textarea name="notes" rows="5"></textarea></label>
+      <div class="ed-notes">
+        <div class="ed-notehead"><span>הערות</span><button type="button" class="ed-date" onclick="const t=this.form.notes,v=t.value.trimEnd();t.value=(v?v+'\n\n':'')+new Date().toLocaleDateString('he-IL')+' · ';t.focus();t.setSelectionRange(t.value.length,t.value.length)">＋ תאריך היום</button></div>
+        <textarea name="notes" rows="14" aria-label="הערות"></textarea>
+      </div>
       <fieldset><legend>משימות <span id="todocount" class="cnt"></span></legend>
         <div class="todos"><ul id="todolist" class="todolist"></ul>
           <div class="todo-add"><input id="todonew" autocomplete="off" enterkeyhint="done" placeholder="＋ משימה חדשה, למשל: לתאם ביקור" aria-label="משימה חדשה"><button type="button" class="btn ghost sm" id="todoadd">הוספה</button></div>
@@ -150,7 +153,7 @@
 
   <footer><button type="button" class="btn danger" id="del">מחיקה</button><span class="sp"></span><button type="button" class="btn ghost" data-close>ביטול</button><button class="btn primary" id="save">שמירה</button></footer>
 </form></dialog>
-
+  
 <!-- @S:dialog-tags -->
 <dialog id="tdlg" aria-labelledby="ttitle"><div class="tform">
   <header><div><p class="eyebrow">התאמה אישית</p><h2 id="ttitle">ניהול תגיות</h2></div><button type="button" class="x" data-close aria-label="סגירה">✕</button></header>
