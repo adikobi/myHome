@@ -102,7 +102,7 @@ dialog footer .btn.primary{min-height:52px;font-weight:800}
 #dlg .ed-date{padding:0;background:none;text-decoration:underline;text-underline-offset:4px}
 
 /* accent color: stars, price per m², listing link */
-:root{--accent:#ffffff}
+:root{--accent:var(--ink)}
 .stars .on,button.star.on,.pp,#dlg #live:not(:empty),.cb .lnk,td a{color:var(--accent)}
 #accentbtn{display:inline-flex;flex-direction:row;align-items:center;gap:8px;flex:none;min-height:44px;padding:0 12px;border-radius:12px;background:var(--soft);color:var(--ink);font:600 .92rem var(--ui);cursor:pointer}
 #accent{width:22px;height:22px;min-height:22px;flex:none;padding:0;border:0;background:none;cursor:pointer}
@@ -113,3 +113,13 @@ dialog footer .btn.primary{min-height:52px;font-weight:800}
 /* "הנכס": #aform has no side padding, so each section sets its own inset */
 #dlg #aform>.prop{margin-block:0!important;margin-inline:24px!important;padding-block:20px!important;border-bottom:1px solid var(--line)}
 @media(max-width:640px){#dlg #aform>.prop{margin-inline:16px!important}}
+
+/* confirm dialog */
+#cdlg{width:min(400px,calc(100vw - 32px));border-top:6px solid var(--danger);border-radius:8px}
+#cdlg form{padding:22px 22px calc(18px + var(--safe-b));gap:8px}
+#cdlg h2{font-size:1.5rem;line-height:1.2}
+#cdlg p{margin:0;color:var(--muted);overflow-wrap:anywhere}
+#cdlg div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+#cdlg .btn{min-height:52px;padding:0 10px;white-space:normal}
+#cdlg #cyes{background:var(--danger);color:var(--bg);font-weight:800}
+@media(max-width:640px){#cdlg{width:100%}}
