@@ -131,3 +131,13 @@ dialog footer .btn.primary{min-height:52px;font-weight:800}
 #dlg .ed-row:has(#stars){grid-template-columns:minmax(0,1fr)}
 /* editor rating: stars aligned to the right */
 #dlg #stars{justify-content:flex-end}
+
+/* mobile: no sideways page drift; vertical scroll only */
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
+.tw,#tagfilter{overscroll-behavior-x:contain}
+@media(max-width:520px){
+  #uname{display:none}
+  #userbox{gap:2px}
+  #userbox .btn.sm{padding:0 9px;font-size:.85rem}
+  .brand{font-size:1.1rem;gap:8px}
+}
